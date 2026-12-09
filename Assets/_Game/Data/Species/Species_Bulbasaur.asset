@@ -36,5 +36,9 @@ MonoBehaviour:
   InitialSkills:
   - {fileID: 11400000, guid: f0324f670ba43d842bc311d48086b156, type: 2}
   - {fileID: 11400000, guid: b224051504c6e7c4883efd4aa7b668d2, type: 2}
+  evolutionRules:
+  - targetSpecies: {fileID: 11400000, guid: f8102a84179eb2e48a2b74dff93b2802, type: 2}
+    requiredLevel: 5
+    abilityMappings: []
   BattleSprite: {fileID: 0}
   CatchRate: 45

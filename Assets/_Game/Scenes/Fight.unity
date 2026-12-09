@@ -2673,7 +2673,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1f3a6d0a9a2d4f2e8a7b6c5d4e3f2101, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
 --- !u!1 &516406140
 GameObject:
   m_ObjectHideFlags: 0
@@ -5569,6 +5569,7 @@ RectTransform:
   m_Children:
   - {fileID: 3000000002}
   - {fileID: 3000000004}
+  - {fileID: 9400000101}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -6988,7 +6989,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3f5c8a2e7d4b6f1a9c0e2d3b4a5f6c7d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier:
 --- !u!1 &1536881649
 GameObject:
   m_ObjectHideFlags: 0
@@ -8219,6 +8220,7 @@ MonoBehaviour:
   defaultPokeballCount: 5
   uiController: {fileID: 1111179747}
   turnPlayback: {fileID: 1811571579}
+  evolutionPanel: {fileID: 9400000102}
   testMode: 0
 --- !u!4 &1811571578
 Transform:
@@ -9644,3 +9646,32 @@ SceneRoots:
   - {fileID: 1228957392}
   - {fileID: 58379805}
   - {fileID: 592378373}
+--- !u!1001 &9400000100
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1111179746}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 652fcdab46a24b4bac002f4c9bdd014e, type: 3}
+--- !u!224 &9400000101 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4400000102, guid: 652fcdab46a24b4bac002f4c9bdd014e, type: 3}
+  m_PrefabInstance: {fileID: 9400000100}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &9400000102 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4300000004, guid: 652fcdab46a24b4bac002f4c9bdd014e, type: 3}
+  m_PrefabInstance: {fileID: 9400000100}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e40d78145154ab99a628608ab7458d8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:

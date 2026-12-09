@@ -51,6 +51,13 @@ namespace Pokemon.Domain
         [Header("学习技能")]
         public List<SkillData> InitialSkills = new List<SkillData>();
 
+        [Header("等级进化")]
+        [Tooltip("第一版每种精灵配置一条规则；目标形态使用独立的精灵配置资源。")]
+        [SerializeField] private List<PokemonEvolutionRule> evolutionRules =
+            new List<PokemonEvolutionRule>();
+
+        public IReadOnlyList<PokemonEvolutionRule> EvolutionRules => evolutionRules;
+
         //新增
         [Header("精灵图片")]
         public Sprite BattleSprite;

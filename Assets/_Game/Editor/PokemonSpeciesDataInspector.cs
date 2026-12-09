@@ -52,7 +52,46 @@ namespace Pokemon.EditorTools
             DrawProperty("BattleSprite", "战斗图片");
             DrawProperty("CatchRate", "基础捕获率", "范围为 0 到 255，数值越高越容易捕获。");
 
+            DrawSection("等级进化");
+            DrawProperty("evolutionRules", "进化规则", "第一版每个种族配置一条等级进化规则；最终形态留空。", true);
+
             serializedObject.ApplyModifiedProperties();
+            DrawEvolutionValidation();
+        }
+
+        /// <summary>
+        /// 提示单分支进化配置中的目标错误和缺失的特性变化映射。
+        /// </summary>
+        private void DrawEvolutionValidation()
+        {
+            var species = (PokemonSpeciesData)target;
+            if (species.EvolutionRules.Count > 1)
+                EditorGUILayout.HelpBox("第一版使用第一条进化规则，请每个种族只配置一条规则。", MessageType.Warning);
+
+            foreach (PokemonEvolutionRule rule in species.EvolutionRules)
+            {
+                if (rule.TargetSpecies == null)
+                {
+                    EditorGUILayout.HelpBox("请拖入进化目标；没有后续进化时将规则列表设为空。", MessageType.Warning);
+                    continue;
+                }
+                if (rule.TargetSpecies == species)
+                    EditorGUILayout.HelpBox("进化目标不能是当前种族自身。", MessageType.Error);
+
+                if (species.Abilities.Count == 0)
+                {
+                    if (!rule.TryResolveAbility(null, out _))
+                        EditorGUILayout.HelpBox("请配置从无特性到目标种族特性的映射。", MessageType.Warning);
+                }
+                else
+                {
+                    foreach (AbilityData ability in species.Abilities)
+                    {
+                        if (!rule.TryResolveAbility(ability, out _))
+                            EditorGUILayout.HelpBox($"缺少特性变化映射：{ability?.AbilityName ?? "无特性"} → 目标种族特性。", MessageType.Warning);
+                    }
+                }
+            }
         }
 
         /// <summary>

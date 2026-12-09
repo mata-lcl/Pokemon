@@ -512,6 +512,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   species:
   - {fileID: 11400000, guid: 1b5d3391d7f042f1a3ebae131e8faedd, type: 2}
+  - {fileID: 11400000, guid: f8102a84179eb2e48a2b74dff93b2802, type: 2}
+  - {fileID: 11400000, guid: 8ad935c78e7fccd4297ca2400592a6aa, type: 2}
   items:
   - {fileID: 11400000, guid: 1f4484288865211498459ff73f71fed3, type: 2}
   - {fileID: 11400000, guid: ba3461fc4f2c84249b0707c074c6931f, type: 2}

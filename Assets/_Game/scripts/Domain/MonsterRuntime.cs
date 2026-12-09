@@ -300,6 +300,30 @@ namespace Pokemon.Domain
 
         private int GetExpToNextLevel() => (Level + 1) * (Level + 1) * (Level + 1);
 
+        /// <summary>
+        /// 按当前种族的有效规则进化，保留个体成长、技能、PP、道具和异常状态。
+        /// </summary>
+        /// <param name="rule">当前种族中需要执行的等级进化规则。</param>
+        /// <returns>满足规则并完成进化时返回 true。</returns>
+        public bool TryEvolve(PokemonEvolutionRule rule)
+        {
+            if (rule == null || !rule.CanEvolve(this))
+                return false;
+
+            rule.TryResolveAbility(ActiveAbility, out AbilityData evolvedAbility);
+            int previousMaxHP = MaxHP;
+            int previousHP = CurrentHP;
+
+            Species = rule.TargetSpecies;
+            ActiveAbility = evolvedAbility;
+            HasTriggeredCrisisAbility = false;
+            CurrentHP = previousHP == 0
+                ? 0
+                : Mathf.Clamp(previousHP + MaxHP - previousMaxHP, 1, MaxHP);
+            OnStatsRecalculated?.Invoke();
+            return true;
+        }
+
         public void Heal(int amount) => CurrentHP += amount;
 
         public void ApplyDamage(int amount) => CurrentHP -= amount;

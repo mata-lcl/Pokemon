@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Pokemon.Application;
 using Pokemon.Domain;
 using TMPro;
 using UnityEngine;
@@ -46,6 +47,13 @@ namespace Pokemon.Presentation.UI
         [SerializeField] private Button replaceSkillButton;
         [SerializeField] private Button storageReplaceSkillButton;
 
+        [Header("等级进化")]
+        [SerializeField] private PokemonEvolutionPanel evolutionPanel;
+        [SerializeField] private Button evolveButton;
+        [SerializeField] private TMP_Text evolutionHintText;
+        [SerializeField] private Button storageEvolveButton;
+        [SerializeField] private TMP_Text storageEvolutionHintText;
+
         [Header("仓库操作")]
         [SerializeField] private PokemonDetailView storageDetailView;
         [SerializeField] private TMP_Text storagePageText;
@@ -67,6 +75,7 @@ namespace Pokemon.Presentation.UI
         private int _storageSelection = -1;
         private int _currentStoragePage;
         private bool _initialized;
+        private readonly PokemonEvolutionService _evolutionService = new PokemonEvolutionService();
 
         private int StorageSlotsPerPage => StorageColumns * StorageRows;
 
@@ -131,6 +140,8 @@ namespace Pokemon.Presentation.UI
                 detailButton.onClick.AddListener(OpenDetailPage);
             replaceSkillButton.onClick.AddListener(OpenDetailSkillReplacement);
             storageReplaceSkillButton.onClick.AddListener(OpenStorageSkillReplacement);
+            evolveButton.onClick.AddListener(OpenDetailEvolution);
+            storageEvolveButton.onClick.AddListener(OpenStorageEvolution);
             if (openStorageButton != null)
                 openStorageButton.onClick.AddListener(OpenStoragePage);
             if (detailBackButton != null)
@@ -431,6 +442,7 @@ namespace Pokemon.Presentation.UI
 
         private void RefreshActionState()
         {
+            RefreshEvolutionActions();
             storageReplaceSkillButton.interactable = storageDetailView.CurrentPokemon != null;
             bool hasPartySelection = GetAt(_party, _partySelection) != null;
             bool hasStorageSelection = GetAt(_storage, _storageSelection) != null;
@@ -460,6 +472,7 @@ namespace Pokemon.Presentation.UI
 
             if (detailView != null)
                 detailView.Show(selected);
+            RefreshEvolutionActions();
             SetPage(detailPage);
         }
 
@@ -533,6 +546,78 @@ namespace Pokemon.Presentation.UI
         {
             MonsterRuntime pokemon = view.CurrentPokemon;
             skillReplacementPanel.Show(pokemon, () => view.Show(pokemon));
+        }
+
+        /// <summary>
+        /// 刷新队伍详情和仓库详情中的进化条件提示与按钮状态。
+        /// </summary>
+        private void RefreshEvolutionActions()
+        {
+            RefreshEvolutionAction(detailView.CurrentPokemon, evolveButton, evolutionHintText);
+            RefreshEvolutionAction(storageDetailView.CurrentPokemon, storageEvolveButton, storageEvolutionHintText);
+        }
+
+        /// <summary>
+        /// 根据当前预览精灵的等级和目标形态更新一组进化操作控件。
+        /// </summary>
+        /// <param name="pokemon">当前预览的精灵；未选择时为空。</param>
+        /// <param name="button">当前详情区域的进化按钮。</param>
+        /// <param name="hint">当前详情区域的进化条件文字。</param>
+        private void RefreshEvolutionAction(MonsterRuntime pokemon, Button button, TMP_Text hint)
+        {
+            button.interactable = pokemon != null && _evolutionService.CanEvolve(pokemon);
+            if (pokemon == null)
+            {
+                hint.text = "请选择精灵查看进化条件。";
+                return;
+            }
+
+            PokemonEvolutionRule rule = _evolutionService.GetEvolutionRule(pokemon);
+            if (rule == null || rule.TargetSpecies == null)
+            {
+                hint.text = "当前形态没有后续进化。";
+                return;
+            }
+
+            hint.text = $"进化为 {rule.TargetSpecies.DisplayName} · 需要 Lv.{rule.RequiredLevel}";
+            if (pokemon.Level >= rule.RequiredLevel && !button.interactable)
+                hint.text += "\n暂时无法进化。";
+        }
+
+        /// <summary>
+        /// 打开队伍详情中当前精灵的进化确认面板。
+        /// </summary>
+        private void OpenDetailEvolution()
+        {
+            OpenEvolution(detailView);
+        }
+
+        /// <summary>
+        /// 打开仓库当前预览精灵的进化确认面板。
+        /// </summary>
+        private void OpenStorageEvolution()
+        {
+            OpenEvolution(storageDetailView);
+        }
+
+        /// <summary>
+        /// 通过共用进化面板处理当前精灵，并在完成后刷新列表和详情。
+        /// </summary>
+        /// <param name="view">当前精灵所属的详情视图。</param>
+        private void OpenEvolution(PokemonDetailView view)
+        {
+            MonsterRuntime pokemon = view.CurrentPokemon;
+            if (pokemon == null || !_evolutionService.CanEvolve(pokemon))
+                return;
+
+            evolutionPanel.Show(pokemon, evolved =>
+            {
+                if (!evolved)
+                    return;
+
+                view.Show(pokemon);
+                RefreshAll();
+            });
         }
 
         private static int ClampSelection(int selection, int count)

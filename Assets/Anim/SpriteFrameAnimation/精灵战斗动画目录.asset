@@ -45,3 +45,11 @@ MonoBehaviour:
     spineSpecialAttackAnimation: skill1
     spineStatusSkillAnimation: skill2
     spineScale: 4
+  - species: {fileID: 11400000, guid: f8102a84179eb2e48a2b74dff93b2802, type: 2}
+    animationProfile: {fileID: 11400000, guid: 5dbd8afdd529eca4d95e114519428466, type: 2}
+    spineSkeletonData: {fileID: 11400000, guid: 6449b743553a41e45b10b09b60a05b58, type: 2}
+    spineIdleAnimation: standby_loop
+    spinePhysicalAttackAnimation: attack
+    spineSpecialAttackAnimation: skill1
+    spineStatusSkillAnimation: skill2
+    spineScale: 4

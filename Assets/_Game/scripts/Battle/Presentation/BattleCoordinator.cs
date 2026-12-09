@@ -1,5 +1,6 @@
 using Pokemon.Application;
 using Pokemon.Domain;
+using Pokemon.Presentation.UI;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -22,6 +23,9 @@ namespace Pokemon.Presentation
         [SerializeField] private BattleUIController uiController;
         [SerializeField] private BattleTurnPlayback turnPlayback;
 
+        [Header("进化")]
+        [SerializeField] private PokemonEvolutionPanel evolutionPanel;
+
         [Header("Settings")]
         [Tooltip("测试模式：开启后战斗结束会继续匹配下一只，关闭则返回世界场景")]
         [SerializeField] private bool testMode = false;
@@ -31,6 +35,7 @@ namespace Pokemon.Presentation
         private BattleOutcomeService _outcomeService;
         private BattlePlaybackPlanBuilder _playbackPlanBuilder;
         private bool _inputLocked;
+        private readonly PokemonEvolutionService _evolutionService = new PokemonEvolutionService();
 
         public MonsterRuntime CurrentPlayer => _session?.Player;
         public MonsterRuntime CurrentEnemy => _session?.Enemy;
@@ -429,6 +434,16 @@ namespace Pokemon.Presentation
 
                     uiController.SetLog($"数值得到了提升！攻击: {_session.Player.Attack}, 速度: {_session.Player.Speed}");
                     yield return turnPlayback.WaitForStep();
+
+                    if (_evolutionService.CanEvolve(_session.Player))
+                    {
+                        bool evolved = false;
+                        evolutionPanel.Show(_session.Player, succeeded => evolved = succeeded);
+                        while (evolutionPanel.IsOpen)
+                            yield return null;
+                        if (evolved)
+                            RefreshPlayerPresentation();
+                    }
                 }
             }
             else
