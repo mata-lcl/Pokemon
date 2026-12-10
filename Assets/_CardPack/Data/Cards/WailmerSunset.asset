@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
   m_Name: WailmerSunset
   m_EditorClassIdentifier: 
+  collectionId: 0aac832f3e2a1884b9bd5bdb0a09d82e
   stats: {fileID: 11400000, guid: e81095e07a1d4e30aa143ad9e95b6f2e, type: 2}
   edition: "\u843D\u65E5"
   artwork: {fileID: 7369686554250585463, guid: b986b7daefa075941893d4aa98b5f7be, type: 3}
+  grade: 3

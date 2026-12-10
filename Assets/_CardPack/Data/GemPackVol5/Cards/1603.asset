@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
+  m_Name: "1603 泥巴鱼"
+  m_EditorClassIdentifier: 
+  collectionId: 2e33e9ae87d00979a0614e9273532701
+  stats: {fileID: 0}
+  edition: "1603 · 碎星闪"
+  printName: "泥巴鱼"
+  printFace: {fileID: 21300000, guid: 0161adc2165b80b87c853acf6f57fa0c, type: 3}
+  printEnergy: 0
+  stampOnLeft: 1
+  printNumber: 1603
+  printMaterial: {fileID: 2100000, guid: a9617dd43ca0004e0a6b924b2a7c6bd6, type: 2}
+  grade: 2
+  illustration: {fileID: 21300000, guid: 0161adc2165b80b87c853acf6f57fa0c, type: 3}
+  illustrationScale: 1

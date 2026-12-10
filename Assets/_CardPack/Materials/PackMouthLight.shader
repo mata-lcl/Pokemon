@@ -2,8 +2,7 @@ Shader "Pokemon/CardPack/Mouth Light"
 {
     Properties
     {
-        _RareColor ("Rare light", Color) = (0.26, 0.69, 1, 1)
-        _CollectorColor ("Collector light", Color) = (1, 0.61, 0.19, 1)
+        _GradeColor ("Grade light", Color) = (0.26, 0.69, 1, 1)
     }
     SubShader
     {
@@ -19,8 +18,8 @@ Shader "Pokemon/CardPack/Mouth Light"
             #pragma fragment frag
             #include "UnityCG.cginc"
 
-            fixed4 _RareColor, _CollectorColor;
-            float _Open, _Direction, _Collector, _Release;
+            fixed4 _GradeColor;
+            float _Open, _Direction, _GradeStrength, _Release;
 
             struct Varyings
             {
@@ -46,7 +45,7 @@ Shader "Pokemon/CardPack/Mouth Light"
                 float feather = 0.022 + y * 0.23;
                 float aperture = smoothstep(0, feather, along)
                                * smoothstep(0, feather, _Open - along);
-                float reach = (0.20 + 0.22 * _Open + 0.40 * flare) * (1 + 0.12 * _Collector);
+                float reach = (0.20 + 0.22 * _Open + 0.40 * flare) * (1 + 0.12 * _GradeStrength);
                 // 几束宽窄不同的柔光共用一条袋口亮边，向上逐渐消散。
                 float u = x - y * 0.065;
                 float folds = 0.22 + 0.46 * pow(saturate(0.5 + 0.5 * cos(u * 17.0 - 0.8)), 3)
@@ -58,7 +57,7 @@ Shader "Pokemon/CardPack/Mouth Light"
                 float rim = exp2(-58 * y);
                 float fade = 1 - smoothstep(0.36, 1.0, _Release);
                 float strength = aperture * fade * saturate(rim + veil * folds * (0.45 + 0.50 * flare));
-                fixed3 tint = lerp(_RareColor.rgb, _CollectorColor.rgb, _Collector);
+                fixed3 tint = _GradeColor.rgb;
                 return fixed4(lerp(tint, 1.0, rim * 0.76), strength);
             }
             ENDCG

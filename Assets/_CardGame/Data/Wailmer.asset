@@ -16,3 +16,6 @@ MonoBehaviour:
   maxHealth: 100
   attack: 30
   speed: 10
+  defense: 35
+  specialAttack: 70
+  specialDefense: 35

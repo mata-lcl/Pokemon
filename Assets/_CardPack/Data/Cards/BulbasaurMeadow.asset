@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
   m_Name: BulbasaurMeadow
   m_EditorClassIdentifier: 
+  collectionId: 5bc3ce373b11d0247a9e50a7839ae5df
   stats: {fileID: 11400000, guid: fc656d88de0e4ed0b54330432d3fa6a3, type: 2}
   edition: "\u8349\u5730"
   artwork: {fileID: 109110553092304673, guid: b86c68008a33bf043be896f12e4bf268, type: 3}
+  grade: 0

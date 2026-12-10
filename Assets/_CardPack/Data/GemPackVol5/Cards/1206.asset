@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
+  m_Name: "1206 海豹球"
+  m_EditorClassIdentifier: 
+  collectionId: ed65f3af8ddc8488c821653349a4d10f
+  stats: {fileID: 0}
+  edition: "1206 · 印章闪"
+  printName: "海豹球"
+  printFace: {fileID: 21300000, guid: 026dd0086c4386f135052f60ecad834d, type: 3}
+  printEnergy: 3
+  stampOnLeft: 1
+  printNumber: 1206
+  printMaterial: {fileID: 2100000, guid: 101a7b66ed9dcb3f48dabb6c51662376, type: 2}
+  grade: 3
+  illustration: {fileID: 21300000, guid: 026dd0086c4386f135052f60ecad834d, type: 3}
+  illustrationScale: 1

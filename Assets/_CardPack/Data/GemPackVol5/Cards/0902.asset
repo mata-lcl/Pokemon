@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
+  m_Name: "0902 小小象"
+  m_EditorClassIdentifier: 
+  collectionId: c4afbf23f5ce923b55ad881453755bf8
+  stats: {fileID: 0}
+  edition: "0902 · 精灵球纹"
+  printName: "小小象"
+  printFace: {fileID: 21300000, guid: 676af6113dccc7f1a257aa1eab517b82, type: 3}
+  printEnergy: 1
+  stampOnLeft: 0
+  printNumber: 902
+  printMaterial: {fileID: 2100000, guid: c6c20ec3622d5ed5dcb09d66cf297d44, type: 2}
+  grade: 1
+  illustration: {fileID: 21300000, guid: 676af6113dccc7f1a257aa1eab517b82, type: 3}
+  illustrationScale: 1

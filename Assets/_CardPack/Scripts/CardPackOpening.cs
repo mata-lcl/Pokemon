@@ -7,7 +7,13 @@ namespace Pokemon.CardPack
     public sealed class CardPackOpening : MonoBehaviour
     {
         [SerializeField] private CardPackDefinition pack;
+        [SerializeField] private CardPackDefinition otherPack;
+        [SerializeField] private Button seriesButton;
+        [SerializeField] private Text seriesButtonLabel;
+        [SerializeField] private Text seriesTitle;
+        [SerializeField] private MeshRenderer wrapperRenderer;
         [SerializeField] private PackCardView cardPrefab;
+        private CardAlbum album;
         [SerializeField] private Transform cardRow;
         [SerializeField] private GameObject wrapper;
         [SerializeField] private GameObject seriesHeading;
@@ -16,10 +22,18 @@ namespace Pokemon.CardPack
         [SerializeField] private HorizontalLayoutGroup cardLayout;
         [SerializeField] private CanvasGroup cardInteraction;
         [SerializeField] private Button openButton;
-        [SerializeField] private Button revealAllButton;
+        [SerializeField] private Button nextButton;
         [SerializeField] private Text openLabel;
-        private PackCardView[] cards = new PackCardView[0];
-        private int remaining;
+        [SerializeField] private CanvasScaler canvasScaler;
+        [SerializeField] private Image background;
+        [SerializeField] private GameObject traitEffectBar;
+        [SerializeField] private Text traitEffectText;
+        private Vector2 packResolution;
+        private DrawnPackCard[] draw;
+        private PackCardView currentCard;
+        private int cardIndex;
+        private int lastRevealedIndex;
+        private bool canBrowse;
         private FoilPackView packView;
         private MaterialPropertyBlock mouthLight;
 
@@ -29,9 +43,40 @@ namespace Pokemon.CardPack
         private void Awake()
         {
             packView = wrapper.GetComponent<FoilPackView>();
+            album = Instantiate(pack.AlbumPrefab, canvasScaler.transform, false);
+            album.Initialize(pack, cardPrefab, openButton.transform.parent.gameObject, canvasScaler);
+            packResolution = canvasScaler.referenceResolution;
             mouthLight = new MaterialPropertyBlock();
             openButton.onClick.AddListener(OpenPack);
-            revealAllButton.onClick.AddListener(RevealAll);
+            nextButton.onClick.AddListener(ShowNextCard);
+            seriesButton.onClick.AddListener(SwitchSeries);
+            ShowSeries();
+        }
+
+        /// <summary>切换至另一系列，并在开新包之前更新卡册与包装。</summary>
+        private void SwitchSeries()
+        {
+            (pack, otherPack) = (otherPack, pack);
+            album.SetPack(pack);
+            if (currentCard != null)
+                RemoveCurrentCard();
+            canBrowse = false;
+            ShowTraitEffect(null);
+            canvasScaler.referenceResolution = packResolution;
+            wrapper.SetActive(true);
+            seriesHeading.SetActive(true);
+            openLabel.text = "开启卡包";
+            ShowSeries();
+        }
+
+        /// <summary>将当前系列的名称和封面应用到展示中的卡包。</summary>
+        private void ShowSeries()
+        {
+            seriesTitle.text = pack.SeriesName;
+            seriesButtonLabel.text = "切换至" + otherPack.SeriesName;
+            var cover = new MaterialPropertyBlock();
+            cover.SetTexture("_MainTex", pack.Cover);
+            wrapperRenderer.SetPropertyBlock(cover, 0);
         }
 
         /// <summary>
@@ -39,12 +84,16 @@ namespace Pokemon.CardPack
         /// </summary>
         private void OpenPack()
         {
+            canBrowse = false;
+            lastRevealedIndex = -1;
+            album.SetAvailable(false);
+            seriesButton.gameObject.SetActive(false);
             openButton.gameObject.SetActive(false);
-            foreach (PackCardView card in cards)
-            {
-                card.gameObject.SetActive(false);
-                Destroy(card.gameObject);
-            }
+            canvasScaler.referenceResolution = packResolution;
+            if (background != null)
+                background.enabled = false;
+            if (currentCard != null)
+                RemoveCurrentCard();
 
             wrapper.SetActive(true);
             seriesHeading.SetActive(false);
@@ -57,9 +106,9 @@ namespace Pokemon.CardPack
         /// </summary>
         private IEnumerator PlayOpening()
         {
-            PackCard[] draw = pack.Draw(out bool special);
-            string highestGrade = special ? PackRarityGlow.Collector : PackRarityGlow.Rare;
-            mouthLight.SetFloat("_Collector", special ? 1f : 0f);
+            draw = pack.Draw(out CardGrade highestGrade);
+            mouthLight.SetColor("_GradeColor", PackRarityGlow.Tint(highestGrade));
+            mouthLight.SetFloat("_GradeStrength", Mathf.Clamp01((int)highestGrade / 4f));
             mouthLight.SetFloat("_Release", 0f);
             Coroutine tear = StartCoroutine(packView.TearOpen());
             float lastProgress = -1f;
@@ -79,27 +128,23 @@ namespace Pokemon.CardPack
                 }
                 yield return null;
             }
+            album.RecordPack(draw);
             tearHint.SetActive(false);
             StartCoroutine(ReleaseMouthLight());
             yield return tear;
-            cards = new PackCardView[draw.Length];
-            remaining = cards.Length;
+            cardIndex = 0;
             cardInteraction.interactable = false;
             cardInteraction.blocksRaycasts = false;
 
-            for (int i = 0; i < cards.Length; i++)
-            {
-                string grade = i < 2 ? PackRarityGlow.Common : highestGrade;
-                cards[i] = Instantiate(cardPrefab, cardRow, false);
-                cards[i].Bind(draw[i], grade, OnCardRevealed);
-            }
-
+            CreateCurrentCard();
             yield return DealCards();
             wrapper.SetActive(false);
-            seriesHeading.SetActive(true);
+            if (background != null)
+                background.enabled = true;
+            canvasScaler.referenceResolution = new Vector2(cardPrefab.CardSize.x + 40f, 600f);
             cardInteraction.interactable = true;
             cardInteraction.blocksRaycasts = true;
-            revealAllButton.gameObject.SetActive(true);
+            currentCard.Reveal();
         }
 
         /// <summary>
@@ -124,58 +169,80 @@ namespace Pokemon.CardPack
         /// </summary>
         private IEnumerator DealCards()
         {
-            LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)cardRow);
-            Vector3[] slots = new Vector3[cards.Length];
-            for (int i = 0; i < cards.Length; i++)
-                slots[i] = cards[i].transform.localPosition;
-
+            Transform card = currentCard.transform;
+            Vector3 target = card.localPosition;
             cardLayout.enabled = false;
             Vector3 origin = cardRow.InverseTransformPoint(wrapper.transform.position) + Vector3.up * 95f;
             const float travel = 0.48f;
-            const float stagger = 0.10f;
-            float duration = travel + stagger * (cards.Length - 1);
-            for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
+            for (float time = 0f; time < travel; time += Time.unscaledDeltaTime)
             {
-                packView.DropWrapper(Mathf.SmoothStep(0f, 1f, time / travel));
-                for (int i = 0; i < cards.Length; i++)
-                {
-                    float t = Mathf.SmoothStep(0f, 1f, (time - stagger * i) / travel);
-                    Transform card = cards[i].transform;
-                    card.localPosition = Vector3.Lerp(origin, slots[i], t) + Vector3.up * (52f * Mathf.Sin(t * Mathf.PI));
-                    card.localScale = Vector3.one * t;
-                    card.localRotation = Quaternion.AngleAxis((i - (cards.Length - 1) * 0.5f) * 12f * (1f - t), Vector3.forward);
-                }
+                float t = Mathf.SmoothStep(0f, 1f, time / travel);
+                packView.DropWrapper(t);
+                card.localPosition = Vector3.Lerp(origin, target, t) + Vector3.up * (52f * Mathf.Sin(t * Mathf.PI));
+                card.localScale = Vector3.one * t;
                 yield return null;
             }
-            for (int i = 0; i < cards.Length; i++)
-            {
-                cards[i].transform.SetLocalPositionAndRotation(slots[i], Quaternion.identity);
-                cards[i].transform.localScale = Vector3.one;
-            }
+            card.localPosition = target;
+            card.localScale = Vector3.one;
             cardLayout.enabled = true;
         }
 
         /// <summary>
-        /// 翻开本包尚未展示的全部卡牌。
+        /// 生成当前序号的卡牌，并绑定本次抽取的卡面与展示数据。
         /// </summary>
-        private void RevealAll()
+        private void CreateCurrentCard()
         {
-            revealAllButton.gameObject.SetActive(false);
-            StartCoroutine(RevealInOrder());
+            currentCard = Instantiate(cardPrefab, cardRow, false);
+            currentCard.Bind(draw[cardIndex], OnCardRevealed, ShowTraitEffect);
+            currentCard.PageRequested += BrowseCard;
+            currentCard.SetSequence(cardIndex + 1, draw.Length);
+            LayoutRebuilder.ForceRebuildLayoutImmediate((RectTransform)cardRow);
+        }
+
+        /// <summary>在卡牌与翻页按钮之间显示当前悬停词条的效果。</summary>
+        /// <param name="trait">指针下方的词条，空值表示隐藏效果栏。</param>
+        private void ShowTraitEffect(CardTrait trait)
+        {
+            traitEffectBar.SetActive(trait != null);
+            traitEffectText.text = trait?.Description ?? string.Empty;
         }
 
         /// <summary>
-        /// 依次触发剩余卡牌的翻转，让每张卡的亮相略微错开。
+        /// 移走已读的卡面，释放它的插画和展示组件。
         /// </summary>
-        private IEnumerator RevealInOrder()
+        private void RemoveCurrentCard()
         {
-            foreach (PackCardView card in cards)
-            {
-                if (!card.IsSealed)
-                    continue;
-                card.Reveal();
-                yield return new WaitForSecondsRealtime(0.16f);
-            }
+            currentCard.gameObject.SetActive(false);
+            Destroy(currentCard.gameObject);
+        }
+
+        /// <summary>
+        /// 玩家确认后翻开本包的下一张卡。
+        /// </summary>
+        private void ShowNextCard()
+        {
+            BrowseCard(1);
+        }
+
+        /// <summary>在本包抽取结果中按方向切换卡牌，仅对首次查看的卡播放翻牌动画。</summary>
+        /// <param name="direction">向后翻页为一，向前翻页为负一。</param>
+        private void BrowseCard(int direction)
+        {
+            int targetIndex = cardIndex + direction;
+            if (!canBrowse || targetIndex < 0 || targetIndex >= draw.Length)
+                return;
+            canBrowse = false;
+            nextButton.gameObject.SetActive(false);
+            seriesButton.gameObject.SetActive(false);
+            album.SetAvailable(false);
+            openButton.gameObject.SetActive(false);
+            RemoveCurrentCard();
+            cardIndex = targetIndex;
+            CreateCurrentCard();
+            if (cardIndex <= lastRevealedIndex)
+                currentCard.ShowRevealed();
+            else
+                currentCard.Reveal();
         }
 
         /// <summary>
@@ -183,13 +250,17 @@ namespace Pokemon.CardPack
         /// </summary>
         private void OnCardRevealed()
         {
-            remaining--;
-            if (remaining == 0)
+            canBrowse = true;
+            album.SetAvailable(true);
+            lastRevealedIndex = Mathf.Max(lastRevealedIndex, cardIndex);
+            if (cardIndex == draw.Length - 1)
             {
-                revealAllButton.gameObject.SetActive(false);
+                seriesButton.gameObject.SetActive(true);
                 openLabel.text = "再开一包";
                 openButton.gameObject.SetActive(true);
             }
+            else
+                nextButton.gameObject.SetActive(true);
         }
     }
 }

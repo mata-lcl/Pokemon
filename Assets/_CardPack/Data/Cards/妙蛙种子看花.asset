@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
+  m_Name: "\u5999\u86D9\u79CD\u5B50\u770B\u82B1"
+  m_EditorClassIdentifier: 
+  collectionId: ecb4b5415599e834fa93ee65ce939266
+  stats: {fileID: 11400000, guid: fc656d88de0e4ed0b54330432d3fa6a3, type: 2}
+  edition: "\u770B\u82B1"
+  artwork: {fileID: 0}
+  grade: 3
+  stock: 0
+  finish: 3
+  ssrLayout: 0
+  illustration: {fileID: 0}
+  illustrationSource: 1
+  spineData: {fileID: 11400000, guid: 6449b743553a41e45b10b09b60a05b58, type: 2}
+  spineAnimation: win_loop

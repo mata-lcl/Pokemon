@@ -19,9 +19,9 @@ namespace Pokemon.CardGame
         {
             player.BeginBattle();
             enemy.BeginBattle();
-            bool playerFirst = player.Stats.Speed == enemy.Stats.Speed
+            bool playerFirst = player.Speed == enemy.Speed
                 ? Random.Range(0, 2) == 0
-                : player.Stats.Speed > enemy.Stats.Speed;
+                : player.Speed > enemy.Speed;
             CardFighter first = playerFirst ? player : enemy;
             CardFighter second = playerFirst ? enemy : player;
             round = 1;
@@ -54,8 +54,8 @@ namespace Pokemon.CardGame
             Vector3 direction = (target.transform.position - origin).normalized;
             Vector3 impact = origin + direction * 0.45f;
             yield return MoveCard(actor, origin, impact);
-            target.TakeDamage(attacker.Stats.Attack);
-            ShowStatus($"{attacker.Stats.CardName} 攻击 {target.Stats.CardName}，造成 {attacker.Stats.Attack} 点伤害");
+            target.TakeDamage(attacker.Attack);
+            ShowStatus($"{attacker.Stats.CardName} 攻击 {target.Stats.CardName}，造成 {attacker.Attack} 点伤害");
             yield return MoveCard(actor, impact, origin);
         }
 
@@ -83,8 +83,8 @@ namespace Pokemon.CardGame
         private void ShowStatus(string message)
         {
             battleStatus.text = $"第 {round} 轮　{message}\n" +
-                $"己方 {player.Stats.CardName}　{player.CurrentHealth}/{player.Stats.MaxHealth}　　 " +
-                $"敌方 {enemy.Stats.CardName}　{enemy.CurrentHealth}/{enemy.Stats.MaxHealth}";
+                $"己方 {player.Stats.CardName}　{player.CurrentHealth}/{player.MaxHealth}　　 " +
+                $"敌方 {enemy.Stats.CardName}　{enemy.CurrentHealth}/{enemy.MaxHealth}";
         }
     }
 }

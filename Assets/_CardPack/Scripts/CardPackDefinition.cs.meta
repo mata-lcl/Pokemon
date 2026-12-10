@@ -3,7 +3,9 @@ guid: 7f33348f04eb01c4db8973a473229d8f
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - albumPrefab: {fileID: 1812000185, guid: 7026dfe2e5464dec9140538a36fd8624, type: 3}
+  - traitPool: {fileID: 11400000, guid: fd1e067db70e4f4ea3f4ec8820de3d00, type: 2}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

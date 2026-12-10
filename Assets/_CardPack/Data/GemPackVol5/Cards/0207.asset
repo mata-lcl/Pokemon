@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
+  m_Name: "0207 洗翠卡蒂狗"
+  m_EditorClassIdentifier: 
+  collectionId: aa4498095e9bd22258619d9ab6210c11
+  stats: {fileID: 0}
+  edition: "0207 · 全幅异画"
+  printName: "洗翠卡蒂狗"
+  printFace: {fileID: 21300000, guid: 89543c5a3bb51ed4881f4ae8c11145d3, type: 3}
+  printEnergy: 1
+  stampOnLeft: 0
+  printNumber: 0
+  printMaterial: {fileID: 2100000, guid: e54b83322f9e734427fe07c1563bd5fe, type: 2}
+  grade: 4
+  illustration: {fileID: 21300000, guid: 89543c5a3bb51ed4881f4ae8c11145d3, type: 3}
+  illustrationScale: 1

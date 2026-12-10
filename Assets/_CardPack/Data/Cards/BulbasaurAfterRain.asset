@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
   m_Name: BulbasaurAfterRain
   m_EditorClassIdentifier: 
+  collectionId: 53f84f7aa48e2024db1fe5d80e74bd38
   stats: {fileID: 11400000, guid: fc656d88de0e4ed0b54330432d3fa6a3, type: 2}
   edition: "\u96E8\u540E"
   artwork: {fileID: 109110553092304673, guid: b86c68008a33bf043be896f12e4bf268, type: 3}
+  grade: 2

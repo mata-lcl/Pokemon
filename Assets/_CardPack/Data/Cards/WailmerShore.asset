@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
   m_Name: WailmerShore
   m_EditorClassIdentifier: 
+  collectionId: ce379ac638fcac34baca6062cadbd9b7
   stats: {fileID: 11400000, guid: e81095e07a1d4e30aa143ad9e95b6f2e, type: 2}
   edition: "\u6D77\u5CB8"
   artwork: {fileID: 7369686554250585463, guid: b986b7daefa075941893d4aa98b5f7be, type: 3}
+  grade: 1

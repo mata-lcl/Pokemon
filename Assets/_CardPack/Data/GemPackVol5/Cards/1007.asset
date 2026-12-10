@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
+  m_Name: "1007 超音波幼虫"
+  m_EditorClassIdentifier: 
+  collectionId: f52c745a9b1d358313440a0ac40e07c0
+  stats: {fileID: 0}
+  edition: "1007 · 全幅异画"
+  printName: "超音波幼虫"
+  printFace: {fileID: 21300000, guid: 63a78a6441e73ecbb2be415d3033bcd6, type: 3}
+  printEnergy: 1
+  stampOnLeft: 0
+  printNumber: 0
+  printMaterial: {fileID: 2100000, guid: e54b83322f9e734427fe07c1563bd5fe, type: 2}
+  grade: 4
+  illustration: {fileID: 21300000, guid: 63a78a6441e73ecbb2be415d3033bcd6, type: 3}
+  illustrationScale: 1

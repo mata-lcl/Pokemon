@@ -6,10 +6,6 @@ namespace Pokemon.CardPack
 {
     public sealed class PackRarityGlow : MaskableGraphic
     {
-        public const string Common = "普通";
-        public const string Rare = "稀有";
-        public const string Collector = "典藏";
-
         private int rayCount;
         private float phase;
 
@@ -17,7 +13,7 @@ namespace Pokemon.CardPack
         /// 按实际抽出的品质播放一次由中心向外扩散的光晕和光束。
         /// </summary>
         /// <param name="grade">本次抽取的品质名称。</param>
-        public IEnumerator Flash(string grade)
+        public IEnumerator Flash(CardGrade grade)
         {
             SetGrade(grade);
             enabled = true;
@@ -36,7 +32,7 @@ namespace Pokemon.CardPack
         /// </summary>
         /// <param name="progress">当前撕开比例。</param>
         /// <param name="grade">决定裂口颜色的品质。</param>
-        public void ShowSeam(float progress, string grade)
+        public void ShowSeam(float progress, CardGrade grade)
         {
             SetGrade(grade);
             phase = progress * 0.42f;
@@ -48,25 +44,28 @@ namespace Pokemon.CardPack
         /// 使用卡牌品质选择光色和光束数量。
         /// </summary>
         /// <param name="grade">卡牌品质。</param>
-        private void SetGrade(string grade)
+        private void SetGrade(CardGrade grade)
         {
-            Color tint;
+            rayCount = 6 + 3 * (int)grade;
+            color = Tint(grade);
+        }
+
+        /// <summary>
+        /// 读取袋口、卡牌标识和翻面光效共用的品质颜色。
+        /// </summary>
+        /// <param name="grade">本次展示的品质。</param>
+        public static Color Tint(CardGrade grade)
+        {
             switch (grade)
             {
-                case Collector:
-                    tint = new Color(1f, 0.71f, 0.22f);
-                    rayCount = 16;
-                    break;
-                case Rare:
-                    tint = new Color(0.29f, 0.75f, 1f);
-                    rayCount = 10;
-                    break;
-                default:
-                    tint = new Color(0.85f, 0.97f, 1f);
-                    rayCount = 6;
-                    break;
+                case CardGrade.N: return new Color(0.66f, 0.67f, 0.68f);
+                case CardGrade.R: return new Color(0.83f, 0.9f, 0.94f);
+                case CardGrade.RR: return new Color(0.30f, 0.84f, 0.65f);
+                case CardGrade.SR: return new Color(0.29f, 0.72f, 1f);
+                case CardGrade.SSR: return new Color(0.77f, 0.50f, 1f);
+                case CardGrade.UR: return new Color(1f, 0.67f, 0.19f);
+                default: throw new System.ArgumentOutOfRangeException(nameof(grade));
             }
-            color = tint;
         }
 
         /// <summary>

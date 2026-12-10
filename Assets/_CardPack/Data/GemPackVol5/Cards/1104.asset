@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
+  m_Name: "1104 风铃铃"
+  m_EditorClassIdentifier: 
+  collectionId: b66502d164f69386808e204ccd43eb8c
+  stats: {fileID: 0}
+  edition: "1104 · 晶面闪"
+  printName: "风铃铃"
+  printFace: {fileID: 21300000, guid: 16076cfdfba27e30578b20e24d02cb80, type: 3}
+  printEnergy: 7
+  stampOnLeft: 0
+  printNumber: 1104
+  printMaterial: {fileID: 2100000, guid: 843d2d06b2ed6f777b963d6069340629, type: 2}
+  grade: 2
+  illustration: {fileID: 21300000, guid: 16076cfdfba27e30578b20e24d02cb80, type: 3}
+  illustrationScale: 1

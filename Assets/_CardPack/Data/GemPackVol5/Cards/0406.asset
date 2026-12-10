@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
+  m_Name: "0406 吉利蛋"
+  m_EditorClassIdentifier: 
+  collectionId: e327f7c2f701422a65418a1cc1f0205a
+  stats: {fileID: 0}
+  edition: "0406 · 印章闪"
+  printName: "吉利蛋"
+  printFace: {fileID: 21300000, guid: 6e89d3da4649761136af2580eb68fe9d, type: 3}
+  printEnergy: 2
+  stampOnLeft: 0
+  printNumber: 406
+  printMaterial: {fileID: 2100000, guid: 101a7b66ed9dcb3f48dabb6c51662376, type: 2}
+  grade: 3
+  illustration: {fileID: 21300000, guid: 6e89d3da4649761136af2580eb68fe9d, type: 3}
+  illustrationScale: 1

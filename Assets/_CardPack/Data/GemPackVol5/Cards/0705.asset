@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e38853098f7f4a040b133672c530981d, type: 3}
+  m_Name: "0705 盔甲鸟"
+  m_EditorClassIdentifier: 
+  collectionId: 922c3ac30f8b9c14da6966f0db4d5d47
+  stats: {fileID: 0}
+  edition: "0705 · 大师球纹"
+  printName: "盔甲鸟"
+  printFace: {fileID: 21300000, guid: f3dee6f59516e7f9ceb22eb741de4c39, type: 3}
+  printEnergy: 5
+  stampOnLeft: 0
+  printNumber: 705
+  printMaterial: {fileID: 2100000, guid: 4c6d36656dca819c8d63ab0f3767c21c, type: 2}
+  grade: 3
+  illustration: {fileID: 21300000, guid: f3dee6f59516e7f9ceb22eb741de4c39, type: 3}
+  illustrationScale: 1
